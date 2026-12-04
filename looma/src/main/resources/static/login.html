@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Login | Looma</title>
+</head>
+<body>
+<main class="login-container">
+
+    <div class="logo">
+        <img src="images/looma-logo.png" alt="Looma Logo">
+        <p>Your wardrobe, your style.</p>
+    </div>
+
+    <div class="welcome">
+        <h2>Welcome Back!</h2>
+        <p>Sign in to continue to your wardrobe.</p>
+    </div>
+
+    <div class="login-card">
+    <form id="loginForm">
+        <label for="email">Email Address</label>
+        <input
+            type="email"
+            id="email"
+            placeholder="Enter your email"
+            required>
+        <label for="password">Password</label>
+        <input
+            type="password"
+            id="password"
+            placeholder="Enter your password"
+            required>
+        <button type="submit" class="login-btn">
+            Sign In
+        </button>
+    </form>
+    <p class="signup-link">
+        Don't have an account?
+        <a href="register.html">Create Account</a>
+    </p>
+    </div>
+
+</main>
+<script src="login.js"></script>
+</body>
+</html>

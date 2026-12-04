@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | Looma</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<main class="login-container">
+
+    <div class="logo">
+        <img src="images/looma-logo.png" alt="Looma Logo">
+        <p>Your wardrobe, your style.</p>
+    </div>
+
+    <div class="welcome">
+        <h2>Create Account</h2>
+        <p>Join Looma and organize your wardrobe!</p>
+    </div>
+
+    <div class="login-card">
+
+        <form id="registerForm">
+
+            <label for="username">Full Name</label>
+            <input
+                type="text"
+                id="username"
+                placeholder="Enter your name"
+                maxlength="50"
+                required
+            >
+
+            <label for="email">Email Address</label>
+            <input
+                type="email"
+                id="email"
+                placeholder="Enter your email"
+                maxlength="100"
+                required
+            >
+
+            <label for="password">Password</label>
+            <input
+                type="password"
+                id="password"
+                placeholder="Create a password"
+                minlength="6"
+                maxlength="72"
+                required
+            >
+
+            <button type="submit" class="login-btn">
+                Create Account
+            </button>
+
+        </form>
+
+        <p class="signup-link">
+            Already have an account?
+            <a href="login.html">Sign In</a>
+        </p>
+
+    </div>
+
+</main>
+<script src="register.js"></script>
+</body>
+</html>

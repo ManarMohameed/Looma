@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Looma - My Wardrobe</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app">
+
+    <!-- الهيدر -->
+   <header class="header">
+    <h1>My Wardrobe</h1>
+    <p>Your wardrobe, your story</p>
+    <p id="userWelcome"></p>
+    <div id="successMessage" hidden>
+    <span>✓</span> Item added to your wardrobe successfully!
+    </div>
+    </header>
+
+    <!-- البحث -->
+<input
+  id="searchInput"
+  class="search"
+  type="search"
+  placeholder="Search items, brands, or product numbers..."
+>
+    <!-- الأقسام -->
+    <nav class="categories">
+  <button class="chip active" data-category="">All</button>
+  <button class="chip" data-category="Tops">Tops</button>
+  <button class="chip" data-category="Bottoms">Bottoms</button>
+  <button class="chip" data-category="Dresses">Dresses</button>
+  <button class="chip" data-category="Shoes">Shoes</button>
+  <button class="chip" data-category="Accessories">Accessories</button>
+</nav>
+
+    <p id="loadingMessage">Loading your wardrobe...</p>
+    <p id="emptyMessage" hidden>Your wardrobe is empty.</p>
+    <p id="errorMessage" hidden>Could not load your wardrobe.</p>
+    <!-- عرض القطع -->
+    <main class="items" id="wardrobeItems">
+       
+      
+    </main>
+
+    <!-- زر إضافة قطعة -->
+<a href="add-item.html" class="add-fab" aria-label="Add new item"> + </a>
+    <!-- الشريط السفلي -->
+    <footer class="navbar">
+      <a href="#">Home</a>
+      <a href="#" class="current">Wardrobe</a>
+      <a href="#">Planner</a>
+      <a href="#">Profile</a>
+    </footer>
+
+  </div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

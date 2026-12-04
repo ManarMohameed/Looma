@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Add Item | Looma</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app">
+
+        <header class="header">
+            <h1>Add New Item</h1>
+            <p>Add a new piece to your wardrobe</p>
+            <form id="addItemForm">
+
+    <label for="itemImage">Item Photo</label>
+    <input type="file" id="itemImage" accept="image/*" required>
+
+    <label for="itemName">Item Name</label>
+    <input type="text" id="itemName" required>
+
+    <label for="category">Category</label>
+    <select id="category" required>
+        <option value="">Select Category</option>
+        <option value="Tops">Tops</option>
+        <option value="Bottoms">Bottoms</option>
+        <option value="Dresses">Dresses</option>
+        <option value="Shoes">Shoes</option>
+        <option value="Accessories">Accessories</option>
+    </select>
+
+    <label for="brand">Brand</label>
+    <input type="text" id="brand" required>
+
+    <label for="productNumber">Product Number (Optional)</label>
+    <input type="text" id="productNumber">
+
+    <button type="submit">Add to Wardrobe</button>
+
+</form>
+        </header>
+
+    </div>
+<script src="add-item.js"></script>
+</body>
+</html>

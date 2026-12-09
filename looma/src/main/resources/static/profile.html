@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Looma - Profile</title> // عنوان الصفحة
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app">
+
+    
+    <header class="header">
+      <h1>My Profile</h1>
+      <p>Your account &amp; preferences</p>
+    </header>
+
+    <!-- رسائل الحالة -->
+    <p id="loadingMessage">Loading your profile...</p>
+    <p id="errorMessage" hidden>Could not load your profile.</p>
+
+    <!-- بيانات الحساب -->
+    <main id="profileContent" class="profile-card" hidden>
+      <section class="profile-hero">
+        <div class="avatar-wrapper">
+          <img id="avatarImage" class="avatar-img" alt="Profile picture" hidden>
+          <div id="avatarFallback" class="avatar-fallback" aria-hidden="true">
+            <svg viewBox="0 0 24 24" class="avatar-icon" fill="currentColor">
+              <path d="M12 12c2.761 0 5-2.239 5-5s-2.239-5-5-5-5 2.239-5 5 2.239 5 5 5zm0 2c-3.866 0-7 2.239-7 5v1h14v-1c0-2.761-3.134-5-7-5z"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="profile-identity">
+          <h2 id="profileUsername">-</h2>
+          <label for="avatarInput" class="change-photo-btn">Change Photo</label>
+          <input type="file" id="avatarInput" accept="image/*" hidden>
+        </div>
+      </section>
+
+      <section class="profile-details">
+        <p><strong>Email:</strong> <span id="profileEmail">-</span></p>
+      </section>
+
+      <section>
+        <button type="button" id="logoutBtn" class="logout-btn">Log Out</button>
+      </section>
+    </main>
+
+    
+    <footer class="navbar">
+      <a href="home.html">Home</a>
+      <a href="index.html">Wardrobe</a>
+      <a href="planner.html">Planner</a>
+      <a href="profile.html" class="current">Profile</a>
+    </footer>
+
+  </div>
+
+  <script src="profile.js"></script>
+
+</body>
+</html>

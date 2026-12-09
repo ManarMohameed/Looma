@@ -527,3 +527,289 @@ body {
     border-radius: 16px;
     margin-top: 8px;
 }
+/* تنسيق بطاقة البروفايل وصورة المستخدم */
+.profile-card {
+  padding: 18px;
+}
+
+.profile-hero {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.avatar-wrapper {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 2px solid #d94b76;
+  background-color: #f3d5df;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.avatar-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.avatar-img[hidden],
+.avatar-fallback[hidden] {
+  display: none;
+}
+
+.avatar-icon {
+  width: 38px;
+  height: 38px;
+  color: #8f2d4e;
+}
+
+.profile-identity h2 {
+  margin: 0 0 8px 0;
+}
+
+.change-photo-btn {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background-color: #f5e6eb;
+  color: #8f2d4e;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.profile-details p {
+  margin: 8px 0;
+}
+
+.logout-btn {
+  margin-top: 16px;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  background-color: #c93b6b;
+  color: #ffffff;
+  font-weight: 500;
+  cursor: pointer;
+}
+/* تنسيق صفحة Home */
+.home-brand-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.brand-logo {
+  font-family: "Playfair Display", serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: #8f2d4e;
+}
+
+.top-profile-link {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: #f3d5df;
+  color: #8f2d4e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.home-main {
+  padding: 0 18px 85px;
+}
+
+.home-section {
+  margin-bottom: 20px;
+}
+
+.section-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.section-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #4a2330;
+  margin: 0 0 10px 0;
+}
+
+.section-header-row .section-title {
+  margin-bottom: 0;
+}
+
+.see-all-link {
+  font-size: 13px;
+  color: #8f2d4e;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.overview-grid,
+.quick-actions-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.overview-card {
+  background-color: #fffafa;
+  border: 1px solid #edd6de;
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+
+.overview-count {
+  font-size: 16px;
+  font-weight: 600;
+  color: #2f1b22;
+  margin: 0 0 3px 0;
+}
+
+.overview-sub {
+  font-size: 12px;
+  color: #7d676f;
+  margin: 0;
+}
+
+.action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 12px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.primary-action {
+  background-color: #8f2d4e;
+  color: #ffffff;
+}
+
+.secondary-action {
+  background-color: #f3dfe6;
+  color: #6e213b;
+}
+
+.recent-items-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.recent-item-card {
+  background-color: #fffafa;
+  border: 1px solid #edd6de;
+  border-radius: 14px;
+  padding: 8px;
+  text-align: center;
+}
+
+.recent-item-card img {
+  width: 100%;
+  height: 78px;
+  object-fit: cover;
+  border-radius: 10px;
+  background-color: #f7eef1;
+  margin-bottom: 6px;
+}
+
+.recent-item-placeholder {
+  width: 100%;
+  height: 78px;
+  border-radius: 10px;
+  background-color: #f7eef1;
+  color: #8f2d4e;
+  font-size: 12px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 6px;
+}
+
+.recent-item-name {
+  font-size: 12px;
+  font-weight: 500;
+  color: #2f1b22;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.saved-outfit-card {
+  background-color: #fffafa;
+  border: 1px solid #edd6de;
+  border-radius: 14px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.saved-outfit-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #2f1b22;
+  margin: 0 0 3px 0;
+}
+
+.saved-outfit-meta {
+  font-size: 12px;
+  color: #7d676f;
+  margin: 0;
+}
+
+.empty-hint {
+  grid-column: 1 / -1;
+  font-size: 13px;
+  color: #7d676f;
+  background-color: #fffafa;
+  border: 1px dashed #e2c5cf;
+  border-radius: 12px;
+  padding: 14px;
+  text-align: center;
+  margin: 0;
+}
+/* تنسيق صورة البروفايل الصغيرة في هيدر Home */ 
+.top-profile-link {
+  overflow: hidden;
+  padding: 0;
+}
+
+.top-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.top-avatar-img[hidden],
+#homeAvatarFallback[hidden] {
+  display: none;
+}

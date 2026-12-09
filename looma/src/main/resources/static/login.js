@@ -20,7 +20,7 @@ loginForm.addEventListener("submit", async function(event) {
         });
 
         if (response.ok) {
-            window.location.href = "index.html";
+            window.location.href = "home.html";
         } else {
             alert("Invalid email or password");
         }

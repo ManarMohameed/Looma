@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Looma - My Outfits</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="outfits.css">
+</head>
+<body>
+
+  <div class="app">
+
+    <header class="header builder-header">
+      <div>
+        <h1>My Outfits</h1>
+        <p>Your saved looks</p>
+      </div>
+      <a class="save-btn new-btn" href="outfit-builder.html">+ New</a>
+    </header>
+
+    <p id="message" class="message"></p>
+
+    <main id="outfits" class="outfits">
+
+      <!-- Sample cards for the design. JavaScript will replace them in the next step. -->
+      <article class="outfit-card" data-id="1">
+        <div class="outfit-thumbs">
+          <div class="thumb"><div class="photo">Photo</div></div>
+          <div class="thumb"><div class="photo">Photo</div></div>
+          <div class="thumb"><div class="photo">Photo</div></div>
+        </div>
+        <div class="outfit-info">
+          <h3>Work look</h3>
+          <p>3 items</p>
+        </div>
+        <div class="outfit-actions">
+          <button class="small-btn" type="button" data-action="edit">Edit</button>
+          <button class="small-btn danger" type="button" data-action="delete">Delete</button>
+        </div>
+      </article>
+
+      <article class="outfit-card" data-id="2">
+        <div class="outfit-thumbs">
+          <div class="thumb"><div class="photo">Photo</div></div>
+          <div class="thumb"><div class="photo">Photo</div></div>
+        </div>
+        <div class="outfit-info">
+          <h3>Weekend brunch</h3>
+          <p>2 items</p>
+        </div>
+        <div class="outfit-actions">
+          <button class="small-btn" type="button" data-action="edit">Edit</button>
+          <button class="small-btn danger" type="button" data-action="delete">Delete</button>
+        </div>
+      </article>
+
+    </main>
+
+    <footer class="navbar">
+      <a href="index.html">Wardrobe</a>
+      <a href="outfit-builder.html">Builder</a>
+      <a href="my-outfits.html" class="current">My Outfits</a>
+      <a href="#">Profile</a>
+    </footer>
+
+  </div>
+
+  <script src="api.js"></script>
+  <script src="my-outfits.js"></script>
+</body>
+</html>

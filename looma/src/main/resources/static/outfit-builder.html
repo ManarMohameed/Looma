@@ -1,65 +1,173 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Looma - Outfit Builder</title>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="outfits.css">
+    <!-- Page Settings -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Looma - Outfit Builder</title>
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@400;500&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-  <div class="app">
+    <!-- Main Application Container -->
+    <div class="app">
 
-    <header class="header builder-header">
-      <div>
-        <h1>Outfit Builder</h1>
-        <p>Pick your pieces, build your look</p>
-      </div>
-      <button id="save-btn" class="save-btn" type="button">Save</button>
-    </header>
+        <!-- Page Header and Save Button -->
+        <header class="header builder-header">
 
-    <input id="outfit-name" class="search" type="text" placeholder="Outfit name (e.g. Work look)" maxlength="100">
-    <p id="message" class="message"></p>
+            <div>
+                <h1>Outfit Builder</h1>
+                <p>Pick your pieces, build your look</p>
+            </div>
 
-    <section class="preview-box">
-      <h2 class="section-title">Outfit Canvas <span id="selected-count" class="count">0 selected</span></h2>
-      <div id="preview" class="canvas">
-        <p class="canvas-empty">Pick items below to build your outfit</p>
-      </div>
-      <div class="canvas-tools">
-        <button id="forward-btn" class="tool-btn" type="button" disabled>Bring forward</button>
-        <button id="back-btn" class="tool-btn" type="button" disabled>Send back</button>
-        <button id="remove-btn" class="tool-btn" type="button" disabled>Remove</button>
-      </div>
-      <p class="canvas-hint">Drag a piece to move it. Drag the round handle to resize it.</p>
-    </section>
+            <button
+                id="save-btn"
+                class="save-btn"
+                type="button"
+            >
+                Save
+            </button>
 
-    <nav id="categories" class="categories">
-      <button class="chip active" type="button" data-category="">All</button>
-      <button class="chip" type="button" data-category="Tops">Tops</button>
-      <button class="chip" type="button" data-category="Bottoms">Bottoms</button>
-      <button class="chip" type="button" data-category="Dresses">Dresses</button>
-      <button class="chip" type="button" data-category="Outerwear">Outerwear</button>
-      <button class="chip" type="button" data-category="Shoes">Shoes</button>
-      <button class="chip" type="button" data-category="Accessories">Accessories</button>
-    </nav>
+        </header>
 
-    <main id="items" class="items">
-      <p class="empty-text">Loading your items...</p>
-    </main>
 
-    <footer class="navbar">
-      <a href="index.html">Wardrobe</a>
-      <a href="outfit-builder.html" class="current">Builder</a>
-      <a href="my-outfits.html">My Outfits</a>
-      <a href="#">Profile</a>
-    </footer>
+        <!-- Outfit Name Input -->
+        <input
+            id="outfit-name"
+            class="search"
+            type="text"
+            placeholder="Outfit name (e.g. Work look)"
+            maxlength="100"
+        >
 
-  </div>
+        <!-- Success and Error Messages -->
+        <p id="message" class="message"></p>
 
-  <script src="api.js"></script>
-  <script src="outfit-builder.js"></script>
+
+        <!-- Outfit Canvas Section -->
+        <section class="preview-box">
+
+            <h2 class="section-title">
+                Outfit Canvas
+                <span id="selected-count" class="count">0 selected</span>
+            </h2>
+
+            <!-- Canvas Area -->
+            <div id="preview" class="canvas">
+                <p class="canvas-empty">
+                    Pick items below to build your outfit
+                </p>
+            </div>
+
+            <!-- Canvas Editing Tools -->
+            <div class="canvas-tools">
+
+                <button
+                    id="forward-btn"
+                    class="tool-btn"
+                    type="button"
+                    disabled
+                >
+                    Bring forward
+                </button>
+
+                <button
+                    id="back-btn"
+                    class="tool-btn"
+                    type="button"
+                    disabled
+                >
+                    Send back
+                </button>
+
+                <button
+                    id="remove-btn"
+                    class="tool-btn"
+                    type="button"
+                    disabled
+                >
+                    Remove
+                </button>
+
+            </div>
+
+            <!-- Canvas Instructions -->
+            <p class="canvas-hint">
+                Drag a piece to move it. Drag the round handle to resize it.
+            </p>
+
+        </section>
+
+
+        <!-- Wardrobe Category Filters -->
+        <nav id="categories" class="categories">
+
+            <button class="chip active" type="button" data-category="">
+                All
+            </button>
+
+            <button class="chip" type="button" data-category="Tops">
+                Tops
+            </button>
+
+            <button class="chip" type="button" data-category="Bottoms">
+                Bottoms
+            </button>
+
+            <button class="chip" type="button" data-category="Dresses">
+                Dresses
+            </button>
+
+            <button class="chip" type="button" data-category="Outerwear">
+                Outerwear
+            </button>
+
+            <button class="chip" type="button" data-category="Shoes">
+                Shoes
+            </button>
+
+            <button class="chip" type="button" data-category="Accessories">
+                Accessories
+            </button>
+
+        </nav>
+
+
+        <!-- Wardrobe Items Selection -->
+        <main id="items" class="items">
+            <p class="empty-text">Loading your items...</p>
+        </main>
+
+
+        <!-- Bottom Navigation Bar -->
+        <footer class="navbar">
+
+            <a href="home.html">Home</a>
+            <a href="index.html">Wardrobe</a>
+            <a href="outfit-builder.html" class="current">Planner</a>
+            <a href="profile.html">Profile</a>
+
+        </footer>
+
+    </div>
+
+
+    <!-- API Helper Functions -->
+    <script src="api.js"></script>
+
+    <!-- Outfit Builder Functionality -->
+    <script src="outfit-builder.js"></script>
+
 </body>
 </html>

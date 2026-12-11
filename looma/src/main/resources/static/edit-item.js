@@ -1,10 +1,17 @@
+// ========================================
+// Get Item ID from URL
+// ========================================
 
-// Get the item ID from the page URL
 const params = new URLSearchParams(window.location.search);
 const itemId = params.get("id");
 
-// Get form elements
+
+// ========================================
+// DOM Elements
+// ========================================
+
 const editForm = document.getElementById("editItemForm");
+
 const itemImage = document.getElementById("itemImage");
 const itemName = document.getElementById("itemName");
 const category = document.getElementById("category");
@@ -14,17 +21,27 @@ const productNumber = document.getElementById("productNumber");
 const currentImageContainer = document.getElementById("currentImageContainer");
 const currentImage = document.getElementById("currentImage");
 
-// Store original item information
+
+// ========================================
+// Store Original Item Information
+// ========================================
+
 let originalItem = null;
 
 
-// Load the selected item
+// ========================================
+// Load Selected Item
+// ========================================
+
 async function loadItem() {
     try {
+
+        // Check whether the item ID exists in the URL
         if (!itemId) {
             throw new Error("Item ID is missing.");
         }
 
+        // Fetch all wardrobe items
         const response = await fetch("/api/items", {
             credentials: "same-origin"
         });
@@ -35,7 +52,7 @@ async function loadItem() {
 
         const items = await response.json();
 
-        // Find the selected item
+        // Find the item that matches the URL ID
         originalItem = items.find(item =>
             String(item.itemId) === String(itemId)
         );
@@ -44,43 +61,51 @@ async function loadItem() {
             throw new Error("Item not found.");
         }
 
-        // Fill the form with current item information
+        // Fill the form with the item's current information
         itemName.value = originalItem.itemName || "";
         category.value = originalItem.category || "";
         brand.value = originalItem.brand || "";
         productNumber.value = originalItem.productNumber || "";
 
-        // Display current photo
+        // Display the current image, if available
         if (originalItem.imageUrl) {
             currentImage.src = originalItem.imageUrl;
             currentImageContainer.hidden = false;
         }
 
     } catch (error) {
+
         console.error(error);
         alert("Could not load this item.");
+
+        // Return to the wardrobe page if loading fails
         window.location.href = "index.html";
     }
 }
 
 
-// Handle form submission
+// ========================================
+// Handle Edit Form Submission
+// ========================================
+
 editForm.addEventListener("submit", async function (event) {
     event.preventDefault();
 
+    // Make sure the item information has been loaded
     if (!originalItem) {
         alert("Item information is not available.");
         return;
     }
 
     try {
-        // Check if a new photo was selected
+
+        // Check whether the user selected a new image
         const imageFile = itemImage.files[0];
 
-        // Keep the current image unless a new one is uploaded
+        // Keep the existing image unless a new one is uploaded
         let imageUrl = originalItem.imageUrl;
 
-        // Check whether any information has changed
+        // Check whether any item information has changed
         const hasChanges =
             itemName.value !== (originalItem.itemName || "") ||
             category.value !== (originalItem.category || "") ||
@@ -88,14 +113,15 @@ editForm.addEventListener("submit", async function (event) {
             productNumber.value !== (originalItem.productNumber || "") ||
             Boolean(imageFile);
 
-        // No changes: return to wardrobe
+        // If nothing changed, return to the wardrobe page
         if (!hasChanges) {
             window.location.href = "index.html";
             return;
         }
 
-        // Upload the new photo if selected
+        // Upload the new image if one was selected
         if (imageFile) {
+
             const formData = new FormData();
             formData.append("file", imageFile);
 
@@ -113,7 +139,7 @@ editForm.addEventListener("submit", async function (event) {
             imageUrl = imageData.imageUrl;
         }
 
-        // Prepare updated item information
+        // Prepare the updated item data
         const updatedItem = {
             itemName: itemName.value,
             category: category.value || originalItem.category,
@@ -122,7 +148,7 @@ editForm.addEventListener("submit", async function (event) {
             imageUrl: imageUrl
         };
 
-        // Send updated information to the backend
+        // Send the updated information to the backend
         const response = await fetch(`/api/items/${itemId}`, {
             method: "PUT",
             headers: {
@@ -138,15 +164,20 @@ editForm.addEventListener("submit", async function (event) {
 
         alert("Item updated successfully!");
 
-        // Return to wardrobe
+        // Return to the wardrobe page
         window.location.href = "index.html";
 
     } catch (error) {
+
         console.error(error);
         alert("Something went wrong while updating the item.");
     }
 });
 
 
-// Load item when page opens
+// ========================================
+// Initialize Page
+// ========================================
+
+// Load the selected item when the page opens
 loadItem();

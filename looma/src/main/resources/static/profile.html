@@ -1,65 +1,161 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Looma - Profile</title> // عنوان الصفحة
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+    <!-- Page Settings -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Looma - Profile</title>
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@400;500&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-  <div class="app">
+    <!-- Main Application Container -->
+    <div class="app">
 
-    
-    <header class="header">
-      <h1>My Profile</h1>
-      <p>Your account &amp; preferences</p>
-    </header>
+        <!-- Page Header -->
+        <header class="header">
+            <h1>My Profile</h1>
+            <p>Your account &amp; preferences</p>
+        </header>
 
-    <!-- رسائل الحالة -->
-    <p id="loadingMessage">Loading your profile...</p>
-    <p id="errorMessage" hidden>Could not load your profile.</p>
 
-    <!-- بيانات الحساب -->
-    <main id="profileContent" class="profile-card" hidden>
-      <section class="profile-hero">
-        <div class="avatar-wrapper">
-          <img id="avatarImage" class="avatar-img" alt="Profile picture" hidden>
-          <div id="avatarFallback" class="avatar-fallback" aria-hidden="true">
-            <svg viewBox="0 0 24 24" class="avatar-icon" fill="currentColor">
-              <path d="M12 12c2.761 0 5-2.239 5-5s-2.239-5-5-5-5 2.239-5 5 2.239 5 5 5zm0 2c-3.866 0-7 2.239-7 5v1h14v-1c0-2.761-3.134-5-7-5z"/>
-            </svg>
-          </div>
-        </div>
+        <!-- Loading and Error Messages -->
+        <p id="loadingMessage">Loading your profile...</p>
+        <p id="errorMessage" hidden>Could not load your profile.</p>
 
-        <div class="profile-identity">
-          <h2 id="profileUsername">-</h2>
-          <label for="avatarInput" class="change-photo-btn">Change Photo</label>
-          <input type="file" id="avatarInput" accept="image/*" hidden>
-        </div>
-      </section>
 
-      <section class="profile-details">
-        <p><strong>Email:</strong> <span id="profileEmail">-</span></p>
-      </section>
+        <!-- Profile Content -->
+        <main id="profileContent" class="profile-card" hidden>
 
-      <section>
-        <button type="button" id="logoutBtn" class="logout-btn">Log Out</button>
-      </section>
-    </main>
+            <!-- Profile Picture and User Identity -->
+            <section class="profile-hero">
 
-    
-    <footer class="navbar">
-      <a href="home.html">Home</a>
-      <a href="index.html">Wardrobe</a>
-      <a href="planner.html">Planner</a>
-      <a href="profile.html" class="current">Profile</a>
-    </footer>
+                <div class="avatar-wrapper">
 
-  </div>
+                    <!-- Uploaded Profile Picture -->
+                    <img
+                        id="avatarImage"
+                        class="avatar-img"
+                        alt="Profile picture"
+                        hidden
+                    >
 
-  <script src="profile.js"></script>
+                    <!-- Default Avatar Icon -->
+                    <div
+                        id="avatarFallback"
+                        class="avatar-fallback"
+                        aria-hidden="true"
+                    >
+                        <svg
+                            viewBox="0 0 24 24"
+                            class="avatar-icon"
+                            fill="currentColor"
+                        >
+                            <path d="M12 12c2.761 0 5-2.239 5-5s-2.239-5-5-5-5 2.239-5 5 2.239 5 5 5zm0 2c-3.866 0-7 2.239-7 5v1h14v-1c0-2.761-3.134-5-7-5z"/>
+                        </svg>
+                    </div>
+
+                </div>
+
+
+                <!-- Username and Change Photo -->
+                <div class="profile-identity">
+
+                    <h2 id="profileUsername">-</h2>
+
+                    <label for="avatarInput" class="change-photo-btn">
+                        Change Photo
+                    </label>
+
+                    <input
+                        type="file"
+                        id="avatarInput"
+                        accept="image/*"
+                        hidden
+                    >
+
+                </div>
+
+            </section>
+
+
+            <!-- Wardrobe and Outfit Statistics -->
+            <section class="profile-stats">
+
+                <h3>My Looma Overview</h3>
+
+                <div class="profile-stats-grid">
+
+                    <!-- Total Wardrobe Items -->
+                    <div class="profile-stat-card">
+                        <span id="profileItemsCount">0</span>
+                        <p>Wardrobe Items</p>
+                    </div>
+
+                    <!-- Total Saved Outfits -->
+                    <div class="profile-stat-card">
+                        <span id="profileOutfitsCount">0</span>
+                        <p>Saved Outfits</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Account Information -->
+            <section class="profile-details">
+
+                <h3>Account Information</h3>
+
+                <p>
+                    <strong>Email:</strong>
+                    <span id="profileEmail">-</span>
+                </p>
+
+            </section>
+
+
+            <!-- Logout Section -->
+            <section>
+                <button
+                    type="button"
+                    id="logoutBtn"
+                    class="logout-btn"
+                >
+                    Log Out
+                </button>
+            </section>
+
+        </main>
+
+
+        <!-- Bottom Navigation Bar -->
+        <footer class="navbar">
+
+            <a href="home.html">Home</a>
+            <a href="index.html">Wardrobe</a>
+            <a href="planner.html">Planner</a>
+            <a href="profile.html" class="current">Profile</a>
+
+        </footer>
+
+    </div>
+
+
+    <!-- Profile JavaScript -->
+    <script src="profile.js"></script>
 
 </body>
 </html>

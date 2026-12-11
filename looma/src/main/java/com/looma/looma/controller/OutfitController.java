@@ -1,13 +1,23 @@
 package com.looma.looma.controller;
 
+import java.util.List;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.server.ResponseStatusException;
+
 import com.looma.looma.entity.Outfit;
 import com.looma.looma.entity.OutfitItem;
 import com.looma.looma.service.OutfitService;
 
 import jakarta.servlet.http.HttpSession;
-
-import org.springframework.web.bind.annotation.*;
-import java.util.List;
 
 @RestController
 @RequestMapping("/api/outfits")
@@ -19,7 +29,7 @@ public class OutfitController {
         this.outfitService = outfitService;
     }
 
-    // Create outfit
+    // Create a new outfit
     @PostMapping
     public Outfit createOutfit(
             @RequestBody Outfit outfit,
@@ -29,7 +39,7 @@ public class OutfitController {
         return outfitService.createOutfit(outfit, userId);
     }
 
-    // Get all user outfits
+    // Get all outfits belonging to the logged-in user
     @GetMapping
     public List<Outfit> getUserOutfits(HttpSession session) {
 
@@ -37,7 +47,7 @@ public class OutfitController {
         return outfitService.getUserOutfits(userId);
     }
 
-    // Get one outfit
+    // Get a specific outfit
     @GetMapping("/{outfitId}")
     public Outfit getOutfit(
             @PathVariable Integer outfitId,
@@ -47,7 +57,7 @@ public class OutfitController {
         return outfitService.getOutfit(outfitId, userId);
     }
 
-    // Rename outfit
+    // Update outfit name
     @PutMapping("/{outfitId}")
     public Outfit updateOutfit(
             @PathVariable Integer outfitId,
@@ -60,7 +70,7 @@ public class OutfitController {
                 outfitId, outfit.getOutfitName(), userId);
     }
 
-    // Delete outfit
+    // Delete an outfit
     @DeleteMapping("/{outfitId}")
     public void deleteOutfit(
             @PathVariable Integer outfitId,
@@ -70,7 +80,7 @@ public class OutfitController {
         outfitService.deleteOutfit(outfitId, userId);
     }
 
-    // Add item to outfit
+    // Add an item to an outfit
     @PostMapping("/{outfitId}/items")
     public OutfitItem addItem(
             @PathVariable Integer outfitId,
@@ -83,7 +93,7 @@ public class OutfitController {
                 outfitId, outfitItem, userId);
     }
 
-    // Get outfit items
+    // Get all items in an outfit
     @GetMapping("/{outfitId}/items")
     public List<OutfitItem> getOutfitItems(
             @PathVariable Integer outfitId,
@@ -95,7 +105,7 @@ public class OutfitController {
                 outfitId, userId);
     }
 
-    // Update item position and size
+    // Update an outfit item's position and size
     @PutMapping("/{outfitId}/items/{itemId}")
     public OutfitItem updateItemLayout(
             @PathVariable Integer outfitId,
@@ -109,7 +119,7 @@ public class OutfitController {
                 outfitId, itemId, updatedItem, userId);
     }
 
-    // Remove item from outfit
+    // Remove an item from an outfit
     @DeleteMapping("/{outfitId}/items/{itemId}")
     public void removeItem(
             @PathVariable Integer outfitId,
@@ -122,14 +132,14 @@ public class OutfitController {
                 outfitId, itemId, userId);
     }
 
-    // Get logged-in user ID
+    // Get the logged-in user's ID from the session
     private Integer getUserId(HttpSession session) {
 
         Integer userId = (Integer) session.getAttribute("userId");
 
         if (userId == null) {
-            throw new org.springframework.web.server.ResponseStatusException(
-                    org.springframework.http.HttpStatus.UNAUTHORIZED,
+            throw new ResponseStatusException(
+                    HttpStatus.UNAUTHORIZED,
                     "Not logged in");
         }
 

@@ -1,5 +1,3 @@
-// Location: backend/src/main/java/com/looma/looma/controller/ImageController.java
-// Purpose: endpoint POST /api/images (multipart field "file") that returns { "imageUrl": "/uploads/..." }.
 package com.looma.looma.controller;
 
 import java.util.Map;
@@ -20,14 +18,19 @@ public class ImageController {
 
     private final ImageStorageService imageStorageService;
 
+    // Constructor injection
     public ImageController(ImageStorageService imageStorageService) {
         this.imageStorageService = imageStorageService;
     }
 
+    // Upload an image and return its URL
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Map<String, String> upload(@RequestParam("file") MultipartFile file) {
+    public Map<String, String> upload(
+            @RequestParam("file") MultipartFile file) {
+
         String imageUrl = imageStorageService.save(file);
+
         return Map.of("imageUrl", imageUrl);
     }
 }

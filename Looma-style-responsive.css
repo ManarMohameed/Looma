@@ -1,0 +1,1398 @@
+
+/* ========================================
+   1. الألوان الأساسية (لوحة هوية Looma)
+======================================== */
+:root {
+    --blush: #FADDE1;
+    --cream: #F8EDEB;
+    --rose: #E9B7C2;
+    --dusty: #D98CA0;
+    --mauve: #B8647A;
+    --text: #5A3340;
+}
+
+/* ========================================
+   2. الإعدادات العامة
+======================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Poppins", sans-serif;
+    color: var(--text);
+    background: var(--blush);
+}
+
+/* ========================================
+   3. إطار التطبيق الرئيسي
+======================================== */
+.app {
+    max-width: 400px;
+    margin: 0 auto;
+    min-height: 100vh;
+    background: white;
+    padding: 20px 20px 90px;
+}
+
+/* ========================================
+   4. الهيدر
+======================================== */
+.header h1 {
+    font-family: "Playfair Display", serif;
+    color: var(--mauve);
+    font-size: 28px;
+}
+
+.header p {
+    font-size: 12px;
+    margin-bottom: 16px;
+}
+
+/* ========================================
+   5. شريط البحث
+======================================== */
+.search {
+    width: 100%;
+    padding: 12px 16px;
+    border: none;
+    border-radius: 25px;
+    background: var(--cream);
+    margin-bottom: 14px;
+}
+
+/* ========================================
+   6. تصنيفات الملابس
+======================================== */
+.categories {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    margin-bottom: 18px;
+}
+
+.chip {
+    white-space: nowrap;
+    flex-shrink: 0;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 20px;
+    background: var(--cream);
+    color: var(--text);
+    cursor: pointer;
+}
+
+.chip.active {
+    background: var(--mauve);
+    color: white;
+}
+
+/* ========================================
+   7. شبكة قطع الملابس
+======================================== */
+.items {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: 14px;
+    margin-bottom: 30px;
+}
+
+/* بطاقة كل قطعة */
+.card {
+    min-width: 0;
+    overflow: hidden;
+}
+
+/* مساحة صورة القطعة */
+.photo {
+    height: 160px;
+    background: var(--rose);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    overflow: hidden;
+}
+
+/* صورة الملابس فقط، حتى لا يتأثر حجم الأيقونات */
+.card .photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 16px;
+}
+
+/* اسم القطعة */
+.card h3 {
+    font-size: 14px;
+    margin-top: 6px;
+}
+
+/* تفاصيل القطعة */
+.card p {
+    font-size: 12px;
+    color: var(--dusty);
+}
+
+/* ========================================
+   8. عنوان البطاقة وأزرار التحكم
+======================================== */
+.title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 8px;
+}
+
+/* اسم القطعة بجانب الأزرار */
+.title-row h3 {
+    margin: 0;
+    flex: 1;
+    min-width: 0;
+}
+
+/* حاوية أزرار الحذف والتعديل */
+.item-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
+/* الشكل العام لزر الحذف والتعديل */
+.delete-btn,
+.edit-btn {
+    width: 22px;
+    height: 22px;
+    padding: 3px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* حجم أيقونتي الحذف والتعديل */
+.delete-icon,
+.edit-icon {
+    width: 16px;
+    height: 16px;
+    max-width: 16px;
+    max-height: 16px;
+    object-fit: contain;
+    display: block;
+}
+
+/* تأثير بسيط عند تمرير المؤشر */
+.delete-btn:hover,
+.edit-btn:hover {
+    transform: scale(1.15);
+}
+
+/* ========================================
+   9. رسائل حالة خزانة الملابس
+======================================== */
+#loadingMessage,
+#emptyMessage,
+#errorMessage {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 20px 0;
+    font-size: 13px;
+}
+
+#errorMessage {
+    color: var(--mauve);
+}
+
+/* ========================================
+   10. نموذج إضافة الملابس
+======================================== */
+.add-form {
+    background: var(--cream);
+    padding: 18px;
+    border-radius: 20px;
+}
+
+.add-form h2 {
+    font-family: "Playfair Display", serif;
+    margin-bottom: 12px;
+}
+
+.add-form label {
+    display: block;
+    font-size: 12px;
+    margin: 10px 0 4px;
+}
+
+.add-form input,
+.add-form select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--rose);
+    border-radius: 10px;
+    background: white;
+}
+
+.add-btn {
+    width: 100%;
+    margin-top: 16px;
+    padding: 12px;
+    border: none;
+    border-radius: 25px;
+    background: var(--mauve);
+    color: white;
+    cursor: pointer;
+}
+
+/* ========================================
+   11. الشريط السفلي للتنقل
+======================================== */
+.navbar {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 400px;
+    display: flex;
+    justify-content: space-around;
+    padding: 14px 0;
+    background: white;
+    border-top: 1px solid var(--cream);
+}
+
+.navbar a {
+    text-decoration: none;
+    color: var(--text);
+    font-size: 13px;
+}
+
+.navbar a.current {
+    color: var(--mauve);
+    font-weight: 500;
+}
+
+/* ========================================
+   12. صفحة تسجيل الدخول
+======================================== */
+.login-container {
+    max-width: 400px;
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 40px 24px;
+    background: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+/* الشعار */
+.logo {
+    margin-bottom: 35px;
+}
+
+.logo img {
+    width: 150px;
+    height: auto;
+    object-fit: contain;
+}
+
+.logo p {
+    font-size: 13px;
+    margin-top: 8px;
+    color: var(--dusty);
+}
+
+/* رسالة الترحيب */
+.welcome {
+    margin-bottom: 30px;
+}
+
+.welcome h2 {
+    font-family: "Playfair Display", serif;
+    font-size: 26px;
+    color: var(--mauve);
+    margin-bottom: 8px;
+}
+
+.welcome p {
+    font-size: 13px;
+    color: var(--dusty);
+}
+
+/* بطاقة تسجيل الدخول */
+.login-card {
+    width: 100%;
+    background: var(--cream);
+    padding: 24px 20px;
+    border-radius: 22px;
+    text-align: left;
+}
+
+.login-card label {
+    display: block;
+    font-size: 13px;
+    margin: 12px 0 6px;
+    color: var(--text);
+}
+
+.login-card input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--rose);
+    border-radius: 12px;
+    background: white;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+}
+
+.login-card input:focus {
+    border-color: var(--mauve);
+}
+
+/* زر تسجيل الدخول */
+.login-btn {
+    width: 100%;
+    margin-top: 22px;
+    padding: 13px;
+    border: none;
+    border-radius: 25px;
+    background: var(--mauve);
+    color: white;
+    font-family: inherit;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.login-btn:hover {
+    background: var(--dusty);
+}
+
+/* رابط إنشاء حساب */
+.signup-link {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 12px;
+}
+
+.signup-link a {
+    color: var(--mauve);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* ========================================
+   13. زر إضافة قطعة الملابس العائم
+======================================== */
+.add-fab {
+    position: fixed;
+    bottom: 75px;
+    left: 25px;
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--mauve);
+    color: white;
+    font-size: 32px;
+    font-weight: 300;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(90, 51, 64, 0.2);
+    z-index: 10;
+    transition: 0.2s;
+}
+
+/* تأثير عند تمرير المؤشر */
+.add-fab:hover {
+    background: var(--dusty);
+    transform: scale(1.08);
+}
+
+/* ========================================
+   14. صفحة إضافة قطعة جديدة
+======================================== */
+#addItemForm,
+#editItemForm {
+    width: 90%;
+    max-width: 450px;
+    margin: 30px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 4px 18px rgba(90, 51, 64, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* عناوين الحقول */
+#addItemForm label,
+#editItemForm label {
+    color: var(--mauve);
+    font-weight: 500;
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+/* حقول الإدخال */
+#addItemForm input,
+#addItemForm select,
+#editItemForm input,
+#editItemForm select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #e8dce0;
+    border-radius: 10px;
+    background: #fff;
+    font-family: "Poppins", sans-serif;
+    font-size: 13px;
+    color: #55454b;
+    outline: none;
+}
+
+/* تأثير عند اختيار الحقل */
+#addItemForm input:focus,
+#addItemForm select:focus,
+#editItemForm input:focus,
+#editItemForm select:focus {
+    border-color: var(--mauve);
+}
+
+/* زر إضافة القطعة */
+#addItemForm button,
+#editItemForm button {
+    margin-top: 20px;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    background: var(--mauve);
+    color: white;
+    font-family: "Poppins", sans-serif;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#addItemForm button:hover,
+#editItemForm button:hover {
+    background: var(--dusty);
+}
+
+/* ========================================
+   15. رسالة نجاح إضافة القطعة
+======================================== */
+#successMessage {
+    width: 90%;
+    max-width: 450px;
+    margin: 15px auto;
+    padding: 13px 16px;
+    box-sizing: border-box;
+    border-radius: 12px;
+    background: #edf5ed;
+    color: #557b59;
+    font-size: 13px;
+    text-align: center;
+    font-family: "Poppins", sans-serif;
+}
+
+#successMessage span {
+    font-weight: bold;
+    margin-right: 5px;
+}
+
+/* Current item image in Edit Item page */
+#currentImageContainer {
+    margin-bottom: 12px;
+}
+
+#currentImage {
+    display: block;
+    width: 100%;
+    height: 160px;
+    object-fit: contain;
+    background: var(--cream);
+    border-radius: 16px;
+    margin-top: 8px;
+}
+/* تنسيق بطاقة البروفايل وصورة المستخدم */
+.profile-card {
+  padding: 18px;
+}
+
+.profile-hero {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.avatar-wrapper {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 2px solid #d94b76;
+  background-color: #f3d5df;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.avatar-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.avatar-img[hidden],
+.avatar-fallback[hidden] {
+  display: none;
+}
+
+.avatar-icon {
+  width: 38px;
+  height: 38px;
+  color: #8f2d4e;
+}
+
+.profile-identity h2 {
+  margin: 0 0 8px 0;
+}
+
+.change-photo-btn {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background-color: #f5e6eb;
+  color: #8f2d4e;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.profile-details p {
+  margin: 8px 0;
+}
+
+.logout-btn {
+  margin-top: 16px;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  background-color: #c93b6b;
+  color: #ffffff;
+  font-weight: 500;
+  cursor: pointer;
+}
+/* تنسيق صفحة Home */
+.home-brand-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.brand-logo {
+  font-family: "Playfair Display", serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: #8f2d4e;
+}
+
+.top-profile-link {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: #f3d5df;
+  color: #8f2d4e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.home-main {
+  padding: 0 18px 85px;
+}
+
+.home-section {
+  margin-bottom: 20px;
+}
+
+.section-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.section-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #4a2330;
+  margin: 0 0 10px 0;
+}
+
+.section-header-row .section-title {
+  margin-bottom: 0;
+}
+
+.see-all-link {
+  font-size: 13px;
+  color: #8f2d4e;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.overview-grid,
+.quick-actions-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.overview-card {
+  background-color: #fffafa;
+  border: 1px solid #edd6de;
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+
+.overview-count {
+  font-size: 16px;
+  font-weight: 600;
+  color: #2f1b22;
+  margin: 0 0 3px 0;
+}
+
+.overview-sub {
+  font-size: 12px;
+  color: #7d676f;
+  margin: 0;
+}
+
+.action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 12px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.primary-action {
+  background-color: #8f2d4e;
+  color: #ffffff;
+}
+
+.secondary-action {
+  background-color: #f3dfe6;
+  color: #6e213b;
+}
+
+.recent-items-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.recent-item-card {
+  background-color: #fffafa;
+  border: 1px solid #edd6de;
+  border-radius: 14px;
+  padding: 8px;
+  text-align: center;
+}
+
+.recent-item-card img {
+  width: 100%;
+  height: 78px;
+  object-fit: cover;
+  border-radius: 10px;
+  background-color: #f7eef1;
+  margin-bottom: 6px;
+}
+
+.recent-item-placeholder {
+  width: 100%;
+  height: 78px;
+  border-radius: 10px;
+  background-color: #f7eef1;
+  color: #8f2d4e;
+  font-size: 12px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 6px;
+}
+
+.recent-item-name {
+  font-size: 12px;
+  font-weight: 500;
+  color: #2f1b22;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.saved-outfit-card {
+  background-color: #fffafa;
+  border: 1px solid #edd6de;
+  border-radius: 14px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.saved-outfit-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #2f1b22;
+  margin: 0 0 3px 0;
+}
+
+.saved-outfit-meta {
+  font-size: 12px;
+  color: #7d676f;
+  margin: 0;
+}
+
+.empty-hint {
+  grid-column: 1 / -1;
+  font-size: 13px;
+  color: #7d676f;
+  background-color: #fffafa;
+  border: 1px dashed #e2c5cf;
+  border-radius: 12px;
+  padding: 14px;
+  text-align: center;
+  margin: 0;
+}
+/* تنسيق صورة البروفايل الصغيرة في هيدر Home */ 
+.top-profile-link {
+  overflow: hidden;
+  padding: 0;
+}
+
+.top-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.top-avatar-img[hidden],
+#homeAvatarFallback[hidden] {
+  display: none;
+}
+
+/* Saved Outfits Preview */
+.saved-outfit-preview {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-top: 15px;
+}
+
+.saved-outfit-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 15px;
+  background: #f8eeee;
+  border-radius: 20px;
+  color: #54343d;
+  transition: transform 0.2s ease;
+}
+
+.saved-outfit-card:hover {
+  transform: translateY(-3px);
+}
+
+.saved-outfit-thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.saved-outfit-thumbs img,
+.outfit-placeholder {
+  width: 75px;
+  height: 80px;
+  border-radius: 14px;
+  object-fit: contain;
+  background: white;
+}
+
+.outfit-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  color: #bd7188;
+}
+
+.saved-outfit-title {
+  font-size: 17px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.saved-outfit-meta {
+  font-size: 13px;
+  color: #bd7188;
+  margin: 4px 0 0;
+}
+
+/* Full Outfit Preview */
+.outfit-composition {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  background: #ffffff;
+  border: 1px solid #f1d5dc;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.outfit-composition img {
+  display: block;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.saved-outfit-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px;
+  background: #f8eeee;
+  border: 1px solid #f1d5dc;
+  border-radius: 20px;
+  color: #54343d;
+}
+
+/* Saved Outfits Grid */
+.saved-outfit-preview {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.saved-outfit-card {
+  min-width: 0;
+  padding: 7px;
+  gap: 7px;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.outfit-composition {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  position: relative;
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.saved-outfit-title {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.saved-outfit-meta {
+  font-size: 10px;
+}
+/* ============================= */
+/* Outfit Schedule Section */
+/* ============================= */
+
+.schedule-form {
+  background: #fff8f8;
+  border: 1px solid #f3dce2;
+  border-radius: 18px;
+  padding: 20px;
+  margin-top: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.schedule-form h3 {
+  font-family: 'Playfair Display', serif;
+  color: #b15e72;
+  font-size: 20px;
+  margin: 0 0 5px;
+}
+
+.schedule-form label {
+  color: #76545e;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.schedule-form select,
+.schedule-form input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px;
+  border: 1px solid #ead0d8;
+  border-radius: 12px;
+  background: #fff;
+  color: #59434a;
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  outline: none;
+}
+
+.schedule-form select:focus,
+.schedule-form input:focus {
+  border-color: #d98ca0;
+  box-shadow: 0 0 0 3px rgba(217, 140, 160, 0.12);
+}
+
+.schedule-form button {
+  width: 100%;
+  border: none;
+  cursor: pointer;
+  margin-top: 8px;
+  font-family: 'Poppins', sans-serif;
+}
+
+#scheduleMessage {
+  text-align: center;
+  margin: 5px 0 0;
+  font-size: 12px;
+}
+/* Scheduled Outfits */
+
+.scheduled-outfit-card {
+  background: #fff8f8;
+  border: 1px solid #f3dce2;
+  border-radius: 16px;
+  padding: 16px;
+  margin-top: 12px;
+}
+
+.scheduled-outfit-card h3 {
+  font-family: 'Playfair Display', serif;
+  color: #b15e72;
+  font-size: 18px;
+  margin: 0 0 10px;
+}
+
+.scheduled-outfit-card p {
+  color: #76545e;
+  font-size: 13px;
+  margin: 6px 0;
+}
+.delete-icon {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+.scheduled-outfit-card .danger {
+  background: transparent;
+  border: none;
+  padding: 6px;
+  cursor: pointer;
+}
+.scheduled-outfit-card .small-btn {
+  background: transparent;
+  border: none;
+  padding: 6px;
+  cursor: pointer;
+}
+
+.scheduled-outfit-card .small-btn img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+/* Profile Statistics */
+.profile-stats {
+  margin: 28px 0;
+}
+
+.profile-stats h3,
+.profile-details h3 {
+  color: #4a2330;
+  font-size: 16px;
+  margin-bottom: 14px;
+}
+
+.profile-stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.profile-stat-card {
+  background: #fff5f7;
+  border: 1px solid #f1d6df;
+  border-radius: 16px;
+  padding: 20px 12px;
+  text-align: center;
+}
+
+.profile-stat-card span {
+  display: block;
+  color: #c93b6b;
+  font-size: 26px;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.profile-stat-card p {
+  color: #76545e;
+  font-size: 12px;
+  margin: 0;
+}
+
+.profile-details {
+  background: #fffafa;
+  border: 1px solid #f1dfe4;
+  border-radius: 16px;
+  padding: 16px;
+  margin-top: 24px;
+}
+.brand-logo img {
+  width: 120px;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+
+
+/* =====================================================
+   16. Responsive Layout: Laptop, Tablet and Mobile
+   Keeps the existing Looma design and adapts its layout.
+===================================================== */
+
+/* Fluid app shell */
+.app {
+    width: 100%;
+    max-width: 75rem;
+    min-height: 100vh;
+    margin-inline: auto;
+    padding: clamp(1rem, 3vw, 2.5rem);
+    padding-bottom: 6rem;
+}
+
+/* Keep the bottom navigation aligned with the app width */
+.navbar {
+    width: 100%;
+    max-width: 75rem;
+    padding: 0.9rem clamp(1rem, 3vw, 2rem);
+    gap: clamp(0.5rem, 2vw, 2rem);
+}
+
+.navbar a {
+    font-size: clamp(0.8rem, 1.2vw, 1rem);
+}
+
+/* Fluid headings and common content */
+.header h1 {
+    font-size: clamp(1.7rem, 3vw, 2.3rem);
+}
+
+.header p {
+    font-size: clamp(0.8rem, 1.2vw, 0.95rem);
+}
+
+.home-main {
+    padding: 0 clamp(0.25rem, 1.5vw, 1.25rem) 6rem;
+}
+
+.home-section {
+    margin-bottom: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+/* Wardrobe grid grows on larger screens */
+.items {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(0.75rem, 1.5vw, 1.25rem);
+}
+
+.photo {
+    height: auto;
+    aspect-ratio: 4 / 5;
+}
+
+.card h3 {
+    font-size: clamp(0.85rem, 1.1vw, 1rem);
+}
+
+.card p {
+    font-size: clamp(0.75rem, 1vw, 0.875rem);
+}
+
+/* Home page sections */
+.recent-items-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(0.65rem, 1.4vw, 1rem);
+}
+
+.recent-item-card img,
+.recent-item-placeholder {
+    height: auto;
+    aspect-ratio: 1 / 1;
+}
+
+.saved-outfit-preview {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(0.75rem, 1.5vw, 1.25rem);
+}
+
+.saved-outfit-thumbs img,
+.outfit-placeholder {
+    width: clamp(3.5rem, 7vw, 5rem);
+    height: clamp(3.75rem, 7.5vw, 5.25rem);
+}
+
+/* Forms and account pages */
+.login-container {
+    width: min(100%, 30rem);
+    max-width: 30rem;
+    min-height: 100vh;
+    padding: clamp(1.5rem, 5vw, 3rem);
+}
+
+#addItemForm,
+#editItemForm,
+#successMessage {
+    width: min(100%, 34rem);
+}
+
+.profile-card {
+    width: 100%;
+    max-width: 52rem;
+    margin-inline: auto;
+    padding: clamp(1rem, 3vw, 2rem);
+}
+
+.profile-hero {
+    gap: clamp(1rem, 2vw, 1.5rem);
+}
+
+.avatar-wrapper {
+    width: clamp(4.5rem, 8vw, 6rem);
+    height: clamp(4.5rem, 8vw, 6rem);
+}
+
+.profile-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.profile-stat-card {
+    padding: clamp(1rem, 2vw, 1.5rem);
+}
+
+.profile-stat-card span {
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+}
+
+/* Schedule form and cards */
+.schedule-form {
+    width: 100%;
+    max-width: 48rem;
+    padding: clamp(1rem, 2.5vw, 1.5rem);
+}
+
+#scheduledOutfits {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+}
+
+.scheduled-outfit-card {
+    min-width: 0;
+    margin-top: 0;
+}
+
+/* Brand logo remains proportional */
+.brand-logo img {
+    width: clamp(6rem, 10vw, 8rem);
+    max-width: 100%;
+    height: auto;
+}
+
+/* Tablet */
+@media (max-width: 64rem) {
+    .app {
+        max-width: 100%;
+    }
+
+    .items {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .recent-items-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .saved-outfit-preview {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Mobile */
+@media (max-width: 40rem) {
+    .app {
+        width: 100%;
+        min-height: 100vh;
+        padding: 1rem 1rem 5.5rem;
+    }
+
+    .header h1 {
+        font-size: 1.75rem;
+    }
+
+    .home-brand-row {
+        gap: 0.75rem;
+    }
+
+    .home-main {
+        padding: 0 0.25rem 5.5rem;
+    }
+
+    .items {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.75rem;
+    }
+
+    .photo {
+        aspect-ratio: 4 / 5;
+    }
+
+    .recent-items-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.5rem;
+    }
+
+    .saved-outfit-preview {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.65rem;
+    }
+
+    #scheduledOutfits {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-card {
+        padding: 0.75rem;
+    }
+
+    .profile-hero {
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    .profile-stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.65rem;
+    }
+
+    .profile-stat-card p {
+        font-size: 0.72rem;
+    }
+
+    .navbar {
+        left: 0;
+        transform: none;
+        width: 100%;
+        max-width: none;
+        justify-content: space-around;
+        padding: 0.85rem 0.5rem;
+        gap: 0.25rem;
+    }
+
+    .navbar a {
+        font-size: 0.78rem;
+    }
+
+    .add-fab {
+        left: 1rem;
+        bottom: 5rem;
+        width: 3.25rem;
+        height: 3.25rem;
+        font-size: 1.8rem;
+    }
+
+    #addItemForm,
+    #editItemForm {
+        width: 100%;
+        margin: 1.25rem auto;
+        padding: 1.25rem;
+    }
+
+    .login-container {
+        width: 100%;
+        padding: 2rem 1.25rem;
+    }
+}
+
+/* Very narrow phones */
+@media (max-width: 22.5rem) {
+    .app {
+        padding-inline: 0.75rem;
+    }
+
+    .navbar a {
+        font-size: 0.7rem;
+    }
+
+    .recent-items-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .saved-outfit-preview {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-stats-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}

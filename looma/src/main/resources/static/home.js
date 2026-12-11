@@ -32,12 +32,17 @@ function renderHomeAvatar(savedImageData) {
     if (savedImageData) {
         homeAvatarImg.src = savedImageData;
         homeAvatarImg.hidden = false;
-        homeAvatarFallback.hidden = true;
+        homeAvatarImg.removeAttribute("hidden");
 
+        homeAvatarFallback.hidden = true;
+        homeAvatarFallback.setAttribute("hidden", "");
     } else {
         homeAvatarImg.removeAttribute("src");
         homeAvatarImg.hidden = true;
+        homeAvatarImg.setAttribute("hidden", "");
+
         homeAvatarFallback.hidden = false;
+        homeAvatarFallback.removeAttribute("hidden");
     }
 }
 

@@ -1,236 +1,468 @@
-// Set this to true to see sample cards without the backend
+// ==========================================
+// Sample Data (For Testing)
+// ==========================================
+
+// Set to true to display sample outfits without connecting to the backend
 const USE_SAMPLE_DATA = false;
 
+// Sample outfits used for testing
 const SAMPLE_OUTFITS = [
-  {
-    outfitId: 1,
-    outfitName: "Work look",
-    items: [
-      { itemId: 1, itemName: "Pink Blazer", imageUrl: null },
-      { itemId: 3, itemName: "Light Jeans", imageUrl: null },
-      { itemId: 5, itemName: "White Sneakers", imageUrl: null }
-    ]
-  },
-  {
-    outfitId: 2,
-    outfitName: "Weekend brunch",
-    items: [
-      { itemId: 2, itemName: "Cream Blouse", imageUrl: null },
-      { itemId: 4, itemName: "Floral Dress", imageUrl: null }
-    ]
-  }
+    {
+        outfitId: 1,
+        outfitName: "Work look",
+        items: [
+            { itemId: 1, itemName: "Pink Blazer", imageUrl: null },
+            { itemId: 3, itemName: "Light Jeans", imageUrl: null },
+            { itemId: 5, itemName: "White Sneakers", imageUrl: null }
+        ]
+    },
+    {
+        outfitId: 2,
+        outfitName: "Weekend brunch",
+        items: [
+            { itemId: 2, itemName: "Cream Blouse", imageUrl: null },
+            { itemId: 4, itemName: "Floral Dress", imageUrl: null }
+        ]
+    }
 ];
+
+
+// ==========================================
+// DOM Elements
+// ==========================================
 
 const outfitsEl = document.getElementById("outfits");
 const messageEl = document.getElementById("message");
 
+
+// Store the outfits currently displayed
 let outfits = [];
 
+
+// ==========================================
+// Utility Functions
+// ==========================================
+
+// Display success or error messages
 function showMessage(text, type) {
-  messageEl.textContent = text;
-  messageEl.className = "message" + (type ? " " + type : "");
+    messageEl.textContent = text;
+    messageEl.className = "message" + (type ? " " + type : "");
 }
 
-// The layer number of a piece (the field name may be zIndex or zindex)
+
+// Get the layer number of an outfit item
+// The backend may return either zIndex or zindex
 function layerOf(link) {
-  const z = link.zIndex !== undefined ? link.zIndex : link.zindex;
-  return z === undefined || z === null ? 0 : z;
+    const z = link.zIndex !== undefined
+        ? link.zIndex
+        : link.zindex;
+
+    return z === undefined || z === null ? 0 : z;
 }
 
-// Gets the outfits (with their wardrobe items) from the sample data or from the backend
+
+// ==========================================
+// Fetch Saved Outfits
+// ==========================================
+
+// Get outfits and their associated wardrobe items
 async function fetchOutfits() {
-  if (USE_SAMPLE_DATA) {
-    return SAMPLE_OUTFITS.slice();
-  }
 
-  const results = await Promise.all([
-    apiRequest("/api/outfits"),
-    apiRequest("/api/items")
-  ]);
-  const outfitList = results[0] || [];
-  const wardrobeItems = results[1] || [];
+    // Use sample data when testing without the backend
+    if (USE_SAMPLE_DATA) {
+        return SAMPLE_OUTFITS.slice();
+    }
 
-  const wardrobeById = new Map();
-  wardrobeItems.forEach(function (item) {
-    wardrobeById.set(item.itemId, item);
-  });
+    // Fetch outfits and wardrobe items simultaneously
+    const results = await Promise.all([
+        apiRequest("/api/outfits"),
+        apiRequest("/api/items")
+    ]);
 
-  return await Promise.all(outfitList.map(async function (outfit) {
-    const links = (await apiRequest("/api/outfits/" + outfit.outfitId + "/items")) || [];
+    const outfitList = results[0] || [];
+    const wardrobeItems = results[1] || [];
 
-    const items = links
-      .slice()
-      .sort(function (a, b) {
-        return layerOf(a) - layerOf(b);
-      })
-      .map(function (link) {
-        return wardrobeById.get(link.itemId);
-      })
-      .filter(Boolean);
+    // Create a map to find wardrobe items by their IDs
+    const wardrobeById = new Map();
 
-    return {
-      outfitId: outfit.outfitId,
-      outfitName: outfit.outfitName,
-      items: items
-    };
-  }));
+    wardrobeItems.forEach(function (item) {
+        wardrobeById.set(item.itemId, item);
+    });
+
+    // Fetch the items belonging to each outfit
+    return await Promise.all(
+        outfitList.map(async function (outfit) {
+
+            const links = (
+                await apiRequest(
+                    "/api/outfits/" + outfit.outfitId + "/items"
+                )
+            ) || [];
+
+            // Sort outfit items according to their layer order
+            const items = links
+                .slice()
+                .sort(function (a, b) {
+                    return layerOf(a) - layerOf(b);
+                })
+                .map(function (link) {
+
+                    const item = wardrobeById.get(link.itemId);
+
+                    if (!item) {
+                        return null;
+                    }
+
+                    // Combine wardrobe item data with its canvas layout
+                    return {
+                        ...item,
+                        positionX: link.positionX,
+                        positionY: link.positionY,
+                        width: link.width,
+                        height: link.height,
+                        zIndex: link.zIndex ?? link.zindex ?? 1
+                    };
+                })
+                .filter(Boolean);
+
+            return {
+                outfitId: outfit.outfitId,
+                outfitName: outfit.outfitName,
+                items: items
+            };
+        })
+    );
 }
 
+
+// ==========================================
+// Create Outfit Thumbnails
+// ==========================================
+
+// Create a thumbnail for an individual wardrobe item
 function createThumb(item) {
-  const thumb = document.createElement("div");
-  thumb.className = "thumb";
-  thumb.title = item.itemName || "";
+    const thumb = document.createElement("div");
 
-  const photo = document.createElement("div");
-  photo.className = "photo";
+    thumb.className = "thumb";
+    thumb.title = item.itemName || "";
 
-  const src = imageSrc(item.imageUrl);
-  if (src) {
-    photo.style.backgroundImage = "url('" + src + "')";
-    photo.style.backgroundSize = "cover";
-    photo.style.backgroundPosition = "center";
-  } else {
-    photo.textContent = "Photo";
-  }
+    const photo = document.createElement("div");
+    photo.className = "photo";
 
-  thumb.appendChild(photo);
-  return thumb;
+    const src = imageSrc(item.imageUrl);
+
+    if (src) {
+        photo.style.backgroundImage = "url('" + src + "')";
+        photo.style.backgroundSize = "cover";
+        photo.style.backgroundPosition = "center";
+    } else {
+        photo.textContent = "Photo";
+    }
+
+    thumb.appendChild(photo);
+
+    return thumb;
 }
 
+
+// ==========================================
+// Create Outfit Card
+// ==========================================
+
+// Build a card containing the outfit preview, name, and actions
 function createOutfitCard(outfit) {
-  const card = document.createElement("article");
-  card.className = "outfit-card";
-  card.dataset.id = outfit.outfitId;
+    const card = document.createElement("article");
 
-  const items = outfit.items || [];
+    card.className = "outfit-card";
+    card.dataset.id = outfit.outfitId;
 
-  const thumbs = document.createElement("div");
-  thumbs.className = "outfit-thumbs";
-  items.forEach(function (item) {
-    thumbs.appendChild(createThumb(item));
-  });
+    const items = outfit.items || [];
 
-  const info = document.createElement("div");
-  info.className = "outfit-info";
 
-  const name = document.createElement("h3");
-  name.textContent = outfit.outfitName;
+    // Outfit Preview
+    const composition = document.createElement("div");
+    composition.className = "outfit-composition";
 
-  const count = document.createElement("p");
-  count.textContent = items.length + (items.length === 1 ? " item" : " items");
+    // Display each item using its saved canvas position and size
+    items.forEach(function (item, index) {
 
-  info.append(name, count);
+        const src = imageSrc(item.imageUrl);
 
-  const actions = document.createElement("div");
-  actions.className = "outfit-actions";
+        if (!src) {
+            return;
+        }
 
-  const editBtn = document.createElement("button");
-  editBtn.className = "small-btn";
-  editBtn.type = "button";
-  editBtn.dataset.action = "edit";
-  editBtn.textContent = "Edit";
+        const image = document.createElement("img");
 
-  const deleteBtn = document.createElement("button");
-  deleteBtn.className = "small-btn danger";
-  deleteBtn.type = "button";
-  deleteBtn.dataset.action = "delete";
-  deleteBtn.textContent = "Delete";
+        image.src = src;
+        image.alt = item.itemName || "Outfit item";
 
-  actions.append(editBtn, deleteBtn);
+        image.style.left =
+            Number(item.positionX ?? (6 + index)) + "%";
 
-  card.append(thumbs, info, actions);
-  return card;
+        image.style.top =
+            Number(item.positionY ?? (6 + index)) + "%";
+
+        image.style.width =
+            Number(item.width ?? 40) + "%";
+
+        image.style.height =
+            Number(item.height ?? 40) + "%";
+
+        image.style.zIndex =
+            Number(item.zIndex ?? 1);
+
+        image.style.objectFit = "contain";
+
+        composition.appendChild(image);
+    });
+
+
+    // Outfit Information
+    const info = document.createElement("div");
+    info.className = "outfit-info";
+
+    const name = document.createElement("h3");
+    name.textContent = outfit.outfitName;
+
+    const count = document.createElement("p");
+
+    count.textContent = items.length +
+        (items.length === 1 ? " item" : " items");
+
+    info.append(name, count);
+
+
+    // Outfit Action Buttons
+    const actions = document.createElement("div");
+    actions.className = "outfit-actions";
+
+    // Edit Button
+    const editBtn = document.createElement("button");
+
+    editBtn.className = "small-btn";
+    editBtn.type = "button";
+    editBtn.dataset.action = "edit";
+    editBtn.textContent = "Edit";
+
+    // Delete Button
+    const deleteBtn = document.createElement("button");
+
+    deleteBtn.className = "small-btn danger";
+    deleteBtn.type = "button";
+    deleteBtn.dataset.action = "delete";
+    deleteBtn.textContent = "Delete";
+
+    actions.append(editBtn, deleteBtn);
+
+    // Combine all card sections
+    card.append(composition, info, actions);
+
+    return card;
 }
 
+
+// ==========================================
+// Render Saved Outfits
+// ==========================================
+
+// Display all outfits inside the outfits container
 function renderOutfits() {
-  outfitsEl.innerHTML = "";
+    outfitsEl.innerHTML = "";
 
-  if (outfits.length === 0) {
-    const empty = document.createElement("p");
-    empty.className = "empty-text";
-    empty.textContent = "No outfits yet. Tap + New to build your first look.";
-    outfitsEl.
-	appendChild(empty);
-	    return;
-	  }
+    // Display an empty message when no outfits exist
+    if (outfits.length === 0) {
+        const empty = document.createElement("p");
 
-	  outfits.forEach(function (outfit) {
-	    outfitsEl.appendChild(createOutfitCard(outfit));
-	  });
-	}
+        empty.className = "empty-text";
+        empty.textContent =
+            "No outfits yet. Tap + New to build your first look.";
 
-	async function loadOutfits() {
-	  showMessage("", "");
+        outfitsEl.appendChild(empty);
+        return;
+    }
 
-	  try {
-	    outfits = await fetchOutfits();
-	    renderOutfits();
-	  } catch (error) {
-	    outfitsEl.innerHTML = "";
-	    showMessage(error.message, "error");
-	  }
-	}
+    // Create and display an outfit card for each outfit
+    outfits.forEach(function (outfit) {
+        outfitsEl.appendChild(createOutfitCard(outfit));
+    });
+}
 
-	loadOutfits();
-	
-	// —— Delete an outfit ——
 
-	async function deleteOutfitOnServer(outfitId) {
-	  try {
-	    await apiRequest("/api/outfits/" + outfitId, { method: "DELETE" });
-	  } catch (firstError) {
-	    // Some databases refuse to delete an outfit that still has items,
-	    // so we remove its items first and then the outfit itself.
-	    const links = (await apiRequest("/api/outfits/" + outfitId + "/items")) || [];
-	    for (const link of links) {
-	      await apiRequest("/api/outfits/" + outfitId + "/items/" + link.itemId, { method: "DELETE" });
-	    }
-	    await apiRequest("/api/outfits/" + outfitId, { method: "DELETE" });
-	  }
-	}
+// ==========================================
+// Load Outfits
+// ==========================================
 
-	async function handleDelete(card, button) {
-	  const outfitId = Number(card.dataset.id);
-	  const outfit = outfits.find(function (o) {
-	    return o.outfitId === outfitId;
-	  });
-	  const name = outfit ? outfit.outfitName : "this outfit";
+// Fetch outfits and display either all outfits or one selected outfit
+async function loadOutfits() {
+    showMessage("", "");
 
-	  if (!window.confirm('Delete "' + name + '"? This cannot be undone.')) {
-	    return;
-	  }
+    try {
+        const allOutfits = await fetchOutfits();
 
-	  button.disabled = true;
-	  showMessage("Deleting...", "");
+        // Show the View All link when viewing a specific outfit
+        const viewAllLink = document.getElementById("view-all-link");
 
-	  try {
-	    if (!USE_SAMPLE_DATA) {
-	      await deleteOutfitOnServer(outfitId);
-	    }
+        if (viewAllLink) {
+            viewAllLink.hidden =
+                !new URLSearchParams(window.location.search).has("outfitId");
+        }
 
-	    outfits = outfits.filter(function (o) {
-	      return o.outfitId !== outfitId;
-	    });
-	    renderOutfits();
-	    showMessage('Deleted "' + name + '".', "success");
-	  } catch (error) {
-	    button.disabled = false;
-	    showMessage(error.message, "error");
-	  }
-	}
+        // Check whether a specific outfit was requested
+        const selectedOutfitId =
+            new URLSearchParams(window.location.search).get("outfitId");
 
-	outfitsEl.addEventListener("click", function (event) {
-	  const button = event.target.closest(".small-btn");
-	  if (!button) {
-	    return;
-	  }
+        outfitsEl.classList.toggle(
+            "single-outfit",
+            Boolean(selectedOutfitId)
+        );
 
-	  const card = button.closest(".outfit-card");
-	  if (!card) {
-	    return;
-	  }
+        // Display only the selected outfit when an ID is provided
+        if (selectedOutfitId) {
+            outfits = allOutfits.filter(function (outfit) {
+                return Number(outfit.outfitId) === Number(selectedOutfitId);
+            });
+        } else {
+            outfits = allOutfits;
+        }
 
-	  if (button.dataset.action === "delete") {
-	    handleDelete(card, button);
-	  }
-	});
+        renderOutfits();
+
+    } catch (error) {
+        outfitsEl.innerHTML = "";
+        showMessage(error.message, "error");
+    }
+}
+
+
+// ==========================================
+// Delete Outfit
+// ==========================================
+
+// Delete an outfit from the server
+async function deleteOutfitOnServer(outfitId) {
+    try {
+        // Try deleting the outfit directly
+        await apiRequest("/api/outfits/" + outfitId, {
+            method: "DELETE"
+        });
+
+    } catch (firstError) {
+
+        // If deletion fails, remove its items first
+        const links = (
+            await apiRequest(
+                "/api/outfits/" + outfitId + "/items"
+            )
+        ) || [];
+
+        for (const link of links) {
+            await apiRequest(
+                "/api/outfits/" + outfitId + "/items/" + link.itemId,
+                {
+                    method: "DELETE"
+                }
+            );
+        }
+
+        // Delete the outfit after removing its items
+        await apiRequest("/api/outfits/" + outfitId, {
+            method: "DELETE"
+        });
+    }
+}
+
+
+// Handle the outfit deletion process
+async function handleDelete(card, button) {
+    const outfitId = Number(card.dataset.id);
+
+    const outfit = outfits.find(function (o) {
+        return o.outfitId === outfitId;
+    });
+
+    const name = outfit
+        ? outfit.outfitName
+        : "this outfit";
+
+
+    // Ask the user to confirm deletion
+    if (!window.confirm(
+        'Delete "' + name + '"? This cannot be undone.'
+    )) {
+        return;
+    }
+
+    button.disabled = true;
+    showMessage("Deleting...", "");
+
+    try {
+
+        // Delete from the backend unless sample data is being used
+        if (!USE_SAMPLE_DATA) {
+            await deleteOutfitOnServer(outfitId);
+        }
+
+        // Remove the deleted outfit from the displayed list
+        outfits = outfits.filter(function (o) {
+            return o.outfitId !== outfitId;
+        });
+
+        renderOutfits();
+
+        showMessage(
+            'Deleted "' + name + '".',
+            "success"
+        );
+
+    } catch (error) {
+        button.disabled = false;
+        showMessage(error.message, "error");
+    }
+}
+
+
+// ==========================================
+// Outfit Card Events
+// ==========================================
+
+// Handle Edit and Delete button clicks
+outfitsEl.addEventListener("click", function (event) {
+
+    const button = event.target.closest(".small-btn");
+
+    if (!button) {
+        return;
+    }
+
+    const card = button.closest(".outfit-card");
+
+    if (!card) {
+        return;
+    }
+
+
+    // Open the Outfit Builder in edit mode
+    if (button.dataset.action === "edit") {
+        const outfitId = card.dataset.id;
+
+        window.location.href =
+            "outfit-builder.html?outfitId=" + outfitId;
+
+        return;
+    }
+
+
+    // Delete the selected outfit
+    if (button.dataset.action === "delete") {
+        handleDelete(card, button);
+    }
+});
+
+
+// ==========================================
+// Initialize My Outfits Page
+// ==========================================
+
+// Load saved outfits when the page starts
+loadOutfits();

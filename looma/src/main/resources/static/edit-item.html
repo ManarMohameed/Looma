@@ -1,6 +1,6 @@
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,9 +8,11 @@
     <title>Edit Item | Looma</title>
 
     <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@400;500&display=swap"
+        rel="stylesheet">
 
-    <!-- Main CSS -->
+    <!-- Main Stylesheet -->
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -29,19 +31,30 @@
 
             <!-- Current Item Photo -->
             <div id="currentImageContainer" hidden>
-                <label>Current Photo</label>
-                <img id="currentImage" src="" alt="Current item photo">
+
+                <label for="currentImage">Current Photo</label>
+
+                <img
+                    id="currentImage"
+                    src=""
+                    alt="Current item photo">
+
             </div>
 
-            <!-- Upload New Photo -->
+            <!-- Upload a New Photo -->
             <label for="itemImage">Change Photo (Optional)</label>
-            <input type="file" id="itemImage" accept="image/*">
+            <input
+                type="file"
+                id="itemImage"
+                accept="image/*">
 
             <!-- Item Name -->
             <label for="itemName">Item Name</label>
-            <input type="text" id="itemName">
+            <input
+                type="text"
+                id="itemName">
 
-            <!-- Category -->
+            <!-- Item Category -->
             <label for="category">Category</label>
             <select id="category">
                 <option value="">Select Category</option>
@@ -52,15 +65,19 @@
                 <option value="Accessories">Accessories</option>
             </select>
 
-            <!-- Brand -->
+            <!-- Brand Name -->
             <label for="brand">Brand</label>
-            <input type="text" id="brand">
+            <input
+                type="text"
+                id="brand">
 
             <!-- Product Number -->
             <label for="productNumber">Product Number (Optional)</label>
-            <input type="text" id="productNumber">
+            <input
+                type="text"
+                id="productNumber">
 
-            <!-- Save Changes -->
+            <!-- Save Updated Information -->
             <button type="submit">Save Changes</button>
 
         </form>

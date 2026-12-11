@@ -1,73 +1,172 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Looma - My Outfits</title>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="outfits.css">
+    <!-- Page Settings -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Looma - My Outfits</title>
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@400;500&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-  <div class="app">
+    <!-- Main Application Container -->
+    <div class="app">
 
-    <header class="header builder-header">
-      <div>
-        <h1>My Outfits</h1>
-        <p>Your saved looks</p>
-      </div>
-      <a class="save-btn new-btn" href="outfit-builder.html">+ New</a>
-    </header>
+        <!-- Page Header and New Outfit Button -->
+        <header class="header builder-header">
 
-    <p id="message" class="message"></p>
+            <div>
+                <h1>My Outfits</h1>
+                <p>Your saved looks</p>
+            </div>
 
-    <main id="outfits" class="outfits">
+            <a class="save-btn new-btn" href="outfit-builder.html">
+                + New
+            </a>
 
-      <!-- Sample cards for the design. JavaScript will replace them in the next step. -->
-      <article class="outfit-card" data-id="1">
-        <div class="outfit-thumbs">
-          <div class="thumb"><div class="photo">Photo</div></div>
-          <div class="thumb"><div class="photo">Photo</div></div>
-          <div class="thumb"><div class="photo">Photo</div></div>
-        </div>
-        <div class="outfit-info">
-          <h3>Work look</h3>
-          <p>3 items</p>
-        </div>
-        <div class="outfit-actions">
-          <button class="small-btn" type="button" data-action="edit">Edit</button>
-          <button class="small-btn danger" type="button" data-action="delete">Delete</button>
-        </div>
-      </article>
+        </header>
 
-      <article class="outfit-card" data-id="2">
-        <div class="outfit-thumbs">
-          <div class="thumb"><div class="photo">Photo</div></div>
-          <div class="thumb"><div class="photo">Photo</div></div>
-        </div>
-        <div class="outfit-info">
-          <h3>Weekend brunch</h3>
-          <p>2 items</p>
-        </div>
-        <div class="outfit-actions">
-          <button class="small-btn" type="button" data-action="edit">Edit</button>
-          <button class="small-btn danger" type="button" data-action="delete">Delete</button>
-        </div>
-      </article>
 
-    </main>
+        <!-- Link to View All Saved Outfits -->
+        <!-- Displayed when viewing a specific outfit -->
+        <a
+            id="view-all-link"
+            href="my-outfits.html"
+            class="see-all-link"
+            hidden
+        >
+            ← View all outfits
+        </a>
 
-    <footer class="navbar">
-      <a href="index.html">Wardrobe</a>
-      <a href="outfit-builder.html">Builder</a>
-      <a href="my-outfits.html" class="current">My Outfits</a>
-      <a href="#">Profile</a>
-    </footer>
 
-  </div>
+        <!-- Success and Error Messages -->
+        <p id="message" class="message"></p>
 
-  <script src="api.js"></script>
-  <script src="my-outfits.js"></script>
+
+        <!-- Saved Outfits Section -->
+        <main id="outfits" class="outfits">
+
+            <!-- Sample Outfit Card 1 -->
+            <article class="outfit-card" data-id="1">
+
+                <div class="outfit-thumbs">
+
+                    <div class="thumb">
+                        <div class="photo">Photo</div>
+                    </div>
+
+                    <div class="thumb">
+                        <div class="photo">Photo</div>
+                    </div>
+
+                    <div class="thumb">
+                        <div class="photo">Photo</div>
+                    </div>
+
+                </div>
+
+                <div class="outfit-info">
+                    <h3>Work look</h3>
+                    <p>3 items</p>
+                </div>
+
+                <div class="outfit-actions">
+
+                    <button
+                        class="small-btn"
+                        type="button"
+                        data-action="edit"
+                    >
+                        Edit
+                    </button>
+
+                    <button
+                        class="small-btn danger"
+                        type="button"
+                        data-action="delete"
+                    >
+                        Delete
+                    </button>
+
+                </div>
+
+            </article>
+
+
+            <!-- Sample Outfit Card 2 -->
+            <article class="outfit-card" data-id="2">
+
+                <div class="outfit-thumbs">
+
+                    <div class="thumb">
+                        <div class="photo">Photo</div>
+                    </div>
+
+                    <div class="thumb">
+                        <div class="photo">Photo</div>
+                    </div>
+
+                </div>
+
+                <div class="outfit-info">
+                    <h3>Weekend brunch</h3>
+                    <p>2 items</p>
+                </div>
+
+                <div class="outfit-actions">
+
+                    <button
+                        class="small-btn"
+                        type="button"
+                        data-action="edit"
+                    >
+                        Edit
+                    </button>
+
+                    <button
+                        class="small-btn danger"
+                        type="button"
+                        data-action="delete"
+                    >
+                        Delete
+                    </button>
+
+                </div>
+
+            </article>
+
+        </main>
+
+
+        <!-- Bottom Navigation Bar -->
+        <footer class="navbar">
+
+            <a href="home.html">Home</a>
+            <a href="index.html">Wardrobe</a>
+            <a href="outfit-builder.html">Planner</a>
+            <a href="profile.html">Profile</a>
+
+        </footer>
+
+    </div>
+
+
+    <!-- API Helper Functions -->
+    <script src="api.js"></script>
+
+    <!-- My Outfits Functionality -->
+    <script src="my-outfits.js"></script>
+
 </body>
 </html>

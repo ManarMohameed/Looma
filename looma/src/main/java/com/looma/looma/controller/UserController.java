@@ -138,23 +138,27 @@ public class UserController {
     @PostMapping("/logout")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void logout(
-            HttpSession session,
             HttpServletRequest request,
             HttpServletResponse response) {
 
-        // Delete the stored remember-me token
+        // Delete the stored remember-me token safely
         if (request.getCookies() != null) {
             for (var cookie : request.getCookies()) {
-
                 if ("LOOMA_REMEMBER".equals(cookie.getName())) {
-                    rememberTokenService.deleteToken(cookie.getValue());
+                    try {
+                        rememberTokenService.deleteToken(cookie.getValue());
+                    } catch (Exception ignored) {
+                    }
                     break;
                 }
             }
         }
 
-        // Invalidate the current session
-        session.invalidate();
+        // Invalidate the current session if present
+        HttpSession session = request.getSession(false);
+        if (session != null) {
+            session.invalidate();
+        }
 
         // Clear the remember-me cookie
         ResponseCookie cookie = ResponseCookie.from("LOOMA_REMEMBER", "")

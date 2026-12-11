@@ -1,5 +1,3 @@
-// Location: backend/src/main/java/com/looma/looma/config/WebConfig.java
-// Purpose: serves uploaded images at /uploads/** and opens CORS so the frontend page can call the API.
 package com.looma.looma.config;
 
 import org.springframework.context.annotation.Configuration;
@@ -12,17 +10,25 @@ import com.looma.looma.service.ImageStorageService;
 @Configuration
 public class WebConfig implements WebMvcConfigurer {
 
+    // Configure access to uploaded images
     @Override
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
+
         String location = ImageStorageService.UPLOAD_DIR.toUri().toString();
+
+        // Ensure the resource location ends with a slash
         if (!location.endsWith("/")) {
             location = location + "/";
         }
-        registry.addResourceHandler("/uploads/**").addResourceLocations(location);
+
+        registry.addResourceHandler("/uploads/**")
+                .addResourceLocations(location);
     }
 
+    // Configure Cross-Origin Resource Sharing (CORS)
     @Override
     public void addCorsMappings(CorsRegistry registry) {
+
         registry.addMapping("/**")
                 .allowedOriginPatterns("*")
                 .allowedMethods("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS")

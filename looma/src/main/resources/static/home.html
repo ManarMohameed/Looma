@@ -1,100 +1,169 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Looma - Home</title>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Looma - Home</title>
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Main stylesheet -->
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-  <div class="app">
+    <div class="app">
 
-    <!-- الهيدر والترحيب -->
-    <header class="header home-header">
-      <div class="home-brand-row">
-        <span class="brand-logo">Looma</span>
-        <a href="profile.html" class="top-profile-link" aria-label="Profile" id="homeProfileLink">
-          <img id="homeAvatarImg" class="top-avatar-img" alt="Profile picture" hidden>
-          <svg id="homeAvatarFallback" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
-            <path d="M12 12c2.761 0 5-2.239 5-5s-2.239-5-5-5-5 2.239-5 5 2.239 5 5 5zm0 2c-3.866 0-7 2.239-7 5v1h14v-1c0-2.761-3.134-5-7-5z"/>
-          </svg>
-        </a>
-      </div>
+        <!-- Header and welcome message -->
+        <header class="header home-header">
 
-      <h1 id="welcomeTitle">Welcome back!</h1>
-      <p>Your wardrobe, your story</p>
-    </header>
+            <div class="home-brand-row">
 
-    <main class="home-main">
+                <!-- Looma Logo -->
+                <div class="brand-logo">
+                    <img src="images/looma-logo.png" alt="Looma Logo">
+                </div>
 
-      <!-- ملخص الخزانة -->
-      <section class="home-section">
-        <h2 class="section-title">My Closet Overview</h2>
-        <div class="overview-grid">
-          <div class="overview-card">
-            <div>
-              <p class="overview-count"><span id="itemsCount">0</span> Items</p>
-              <p class="overview-sub">In your wardrobe</p>
+                <!-- Profile link and avatar -->
+                <a href="profile.html" class="top-profile-link" aria-label="Profile" id="homeProfileLink">
+
+                    <img
+                        id="homeAvatarImg"
+                        class="top-avatar-img"
+                        alt="Profile picture"
+                        hidden>
+
+                    <!-- Default avatar icon -->
+                    <svg
+                        id="homeAvatarFallback"
+                        viewBox="0 0 24 24"
+                        width="20"
+                        height="20"
+                        fill="currentColor">
+
+                        <path d="M12 12c2.761 0 5-2.239 5-5s-2.239-5-5-5-5 2.239-5 5 2.239 5 5 5zm0 2c-3.866 0-7 2.239-7 5v1h14v-1c0-2.761-3.134-5-7-5z" />
+
+                    </svg>
+                </a>
+
             </div>
-          </div>
 
-          <div class="overview-card">
-            <div>
-              <p class="overview-count"><span id="outfitsCount">0</span> Outfits</p>
-              <p class="overview-sub">Planned looks</p>
-            </div>
-          </div>
-        </div>
-      </section>
+            <h1 id="welcomeTitle">Welcome back!</h1>
+            <p>Your wardrobe, your story</p>
 
-      <!-- أزرار الوصول السريع -->
-      <section class="home-section">
-        <h2 class="section-title">Quick Actions</h2>
-        <div class="quick-actions-grid">
-          <a href="add-item.html" class="action-btn primary-action">+ Add Item</a>
-          <a href="planner.html" class="action-btn secondary-action">Plan Outfit</a>
-        </div>
-      </section>
+        </header>
 
-      <!-- أحدث القطع المضافة -->
-      <section class="home-section">
-        <div class="section-header-row">
-          <h2 class="section-title">Recently Added</h2>
-          <a href="index.html" class="see-all-link">See all &gt;</a>
-        </div>
+        <!-- Main page content -->
+        <main class="home-main">
 
-        <div id="recentItemsGrid" class="recent-items-grid">
-          <p class="empty-hint">No items added yet.</p>
-        </div>
-      </section>
+            <!-- Quick Actions -->
+            <section class="home-section">
 
-      <!-- الإطلالات المحفوظة -->
-      <section class="home-section">
-        <div class="section-header-row">
-          <h2 class="section-title">Saved Outfits</h2>
-          <a href="planner.html" class="see-all-link">View all &gt;</a>
-        </div>
+                <h2 class="section-title">Quick Actions</h2>
 
-        <div id="savedOutfitsPreview" class="saved-outfit-preview">
-          <p class="empty-hint">No saved outfits yet.</p>
-        </div>
-      </section>
+                <div class="quick-actions-grid">
+                    <a href="add-item.html" class="action-btn primary-action">
+                        + Add Item
+                    </a>
 
-    </main>
+                    <a href="outfit-builder.html" class="action-btn secondary-action">
+                        Plan Outfit
+                    </a>
+                </div>
 
-    <!-- الشريط السفلي -->
-    <footer class="navbar">
-      <a href="home.html" class="current">Home</a>
-      <a href="index.html">Wardrobe</a>
-      <a href="planner.html">Planner</a>
-      <a href="profile.html">Profile</a>
-    </footer>
+            </section>
 
-  </div>
+            <!-- Recently Added Items -->
+            <section class="home-section">
 
-  <script src="home.js"></script>
+                <div class="section-header-row">
+                    <h2 class="section-title">Recently Added</h2>
+                    <a href="index.html" class="see-all-link">See all &gt;</a>
+                </div>
+
+                <div id="recentItemsGrid" class="recent-items-grid">
+                    <p class="empty-hint">No items added yet.</p>
+                </div>
+
+            </section>
+
+            <!-- Saved Outfits Preview -->
+            <section class="home-section">
+
+                <div class="section-header-row">
+                    <h2 class="section-title">Saved Outfits</h2>
+                    <a href="my-outfits.html" class="see-all-link">View all &gt;</a>
+                </div>
+
+                <div id="savedOutfitsPreview" class="saved-outfit-preview">
+                    <p class="empty-hint">No saved outfits yet.</p>
+                </div>
+
+            </section>
+
+            <!-- Outfit Calendar and Scheduling -->
+            <section class="home-section">
+
+                <div class="section-header-row">
+                    <h2 class="section-title">My Outfit Calendar</h2>
+                </div>
+
+                <!-- Schedule Form -->
+                <div class="schedule-form">
+
+                    <h3>Plan Your Look</h3>
+
+                    <label for="scheduleOutfit">Choose Outfit</label>
+                    <select id="scheduleOutfit">
+                        <option value="">Select an outfit</option>
+                    </select>
+
+                    <label for="scheduleDate">Date</label>
+                    <input type="date" id="scheduleDate">
+
+                    <label for="scheduleTime">Time</label>
+                    <input type="time" id="scheduleTime">
+
+                    <button
+                        type="button"
+                        id="scheduleBtn"
+                        class="action-btn primary-action">
+                        Schedule Outfit
+                    </button>
+
+                    <p id="scheduleMessage" class="empty-hint"></p>
+
+                </div>
+
+                <!-- Scheduled Outfits List -->
+                <div id="scheduledOutfits">
+                    <p class="empty-hint">No scheduled outfits yet.</p>
+                </div>
+
+            </section>
+
+        </main>
+
+        <!-- Bottom Navigation Bar -->
+        <footer class="navbar">
+            <a href="home.html" class="current">Home</a>
+            <a href="index.html">Wardrobe</a>
+            <a href="outfit-builder.html">Planner</a>
+            <a href="profile.html">Profile</a>
+        </footer>
+
+    </div>
+
+    <!-- JavaScript Files -->
+    <!-- api.js must load before home.js because home.js uses shared API utilities -->
+    <script src="api.js"></script>
+    <script src="home.js"></script>
 
 </body>
 </html>

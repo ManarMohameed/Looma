@@ -20,10 +20,12 @@ public class RememberMeFilter extends OncePerRequestFilter {
 
     private final RememberTokenService rememberTokenService;
 
+    // Constructor injection
     public RememberMeFilter(RememberTokenService rememberTokenService) {
         this.rememberTokenService = rememberTokenService;
     }
 
+    // Restore the user session using the remember-me cookie
     @Override
     protected void doFilterInternal(
             HttpServletRequest request,
@@ -33,6 +35,7 @@ public class RememberMeFilter extends OncePerRequestFilter {
 
         HttpSession session = request.getSession(false);
 
+        // Check for an existing logged-in session
         if (session == null || session.getAttribute("userId") == null) {
 
             Cookie[] cookies = request.getCookies();
@@ -42,13 +45,16 @@ public class RememberMeFilter extends OncePerRequestFilter {
 
                     if ("LOOMA_REMEMBER".equals(cookie.getName())) {
 
+                        // Validate the remember-me token
                         RememberToken token =
                                 rememberTokenService.validateToken(cookie.getValue());
 
+                        // Restore the user ID in the session
                         if (token != null) {
                             request.getSession(true).setAttribute(
                                     "userId",
-                                    token.getUser().getUserId());
+                                    token.getUser().getUserId()
+                            );
                         }
 
                         break;
@@ -57,6 +63,7 @@ public class RememberMeFilter extends OncePerRequestFilter {
             }
         }
 
+        // Continue the filter chain
         filterChain.doFilter(request, response);
     }
 }

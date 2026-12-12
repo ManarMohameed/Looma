@@ -92,10 +92,13 @@ public class RememberTokenService {
         return tokenRepository.findByUserUserId(userId);
     }
 
-    // Delete a remember-me token
-    public void deleteToken(String token) {
 
-        String tokenHash = hashToken(token);
-        tokenRepository.deleteByTokenHash(tokenHash);
+public void deleteToken(String token) {
+    if (token == null || token.isBlank()) {
+        return;
     }
+
+    String tokenHash = hashToken(token);
+    tokenRepository.deleteByTokenHash(tokenHash);
 }
+		}

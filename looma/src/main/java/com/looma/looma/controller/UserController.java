@@ -86,11 +86,27 @@ public class UserController {
     }
 
     // Get user by ID
-    @GetMapping("/{id}")
+    @GetMapping("/id/{id}")
     public UserResponse getById(@PathVariable Integer id) {
         return UserResponse.from(userService.getById(id));
     }
 
+ // Get the currently logged-in user
+    @GetMapping("/me")
+    public UserResponse getCurrentUser(HttpSession session) {
+
+        Integer userId = (Integer) session.getAttribute("userId");
+
+        if (userId == null) {
+            throw new ResponseStatusException(
+                    HttpStatus.UNAUTHORIZED,
+                    "Not logged in"
+            );
+        }
+
+        return UserResponse.from(userService.getById(userId));
+    }
+    
     // Log in and create a remember-me cookie
     @PostMapping("/login")
     public UserResponse login(

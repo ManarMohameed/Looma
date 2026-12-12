@@ -135,56 +135,48 @@ public class UserController {
     }
 
     // Log out and remove the remember-me token
-    @PostMapping("/logout")
-    @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void logout(
-            HttpServletRequest request,
-            HttpServletResponse response) {
+@PostMapping("/logout")
+@ResponseStatus(HttpStatus.NO_CONTENT)
+public void logout(
+        HttpSession session,
+        HttpServletRequest request,
+        HttpServletResponse response) {
 
-        // Delete the stored remember-me token safely
-        if (request.getCookies() != null) {
-            for (var cookie : request.getCookies()) {
-                if ("LOOMA_REMEMBER".equals(cookie.getName())) {
-                    try {
-                        rememberTokenService.deleteToken(cookie.getValue());
-                    } catch (Exception ignored) {
-                    }
-                    break;
+    // Delete the remember-me token if it exists
+    if (request.getCookies() != null) {
+        for (var cookie : request.getCookies()) {
+            if ("LOOMA_REMEMBER".equals(cookie.getName())) {
+
+                String token = cookie.getValue();
+
+                if (token != null && !token.isBlank()) {
+                    rememberTokenService.deleteToken(token);
                 }
+
+                break;
             }
         }
+    }
 
-        // Invalidate the current session if present
-        HttpSession session = request.getSession(false);
-        if (session != null) {
+    // Invalidate the current session
+    if (session != null) {
+        try {
             session.invalidate();
+        } catch (IllegalStateException ignored) {
+            // Session is already invalidated
         }
-
-        // Clear the remember-me cookie
-        ResponseCookie cookie = ResponseCookie.from("LOOMA_REMEMBER", "")
-                .httpOnly(true)
-                .secure(false) // Temporary setting
-                .sameSite("Lax")
-                .path("/")
-                .maxAge(0)
-                .build();
-
-        response.addHeader(HttpHeaders.SET_COOKIE, cookie.toString());
     }
 
-    // Get the currently logged-in user
-    @GetMapping("/me")
-    public UserResponse getCurrentUser(HttpSession session) {
+    // Clear the remember-me cookie
+    ResponseCookie cookie = ResponseCookie.from("LOOMA_REMEMBER", "")
+            .httpOnly(true)
+            .secure(false)
+            .sameSite("Lax")
+            .path("/")
+            .maxAge(0)
+            .build();
 
-        Integer userId = (Integer) session.getAttribute("userId");
+    response.addHeader(HttpHeaders.SET_COOKIE, cookie.toString());
+}
 
-        if (userId == null) {
-            throw new ResponseStatusException(
-                    HttpStatus.UNAUTHORIZED,
-                    "Not logged in"
-            );
-        }
-
-        return UserResponse.from(userService.getById(userId));
-    }
 }

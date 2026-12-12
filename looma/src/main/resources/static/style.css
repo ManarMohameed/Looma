@@ -1126,7 +1126,7 @@ body {
 .canvas {
     position: relative;
     width: 100%;
-    aspect-ratio: 3 / 4;
+    aspect-ratio: 5 / 4;
     overflow: hidden;
     border: 2px dashed var(--rose);
     border-radius: 16px;

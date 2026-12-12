@@ -10,6 +10,7 @@ import java.util.HexFormat;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.looma.looma.entity.RememberToken;
 import com.looma.looma.entity.User;
@@ -93,12 +94,13 @@ public class RememberTokenService {
     }
 
 
-public void deleteToken(String token) {
-    if (token == null || token.isBlank()) {
-        return;
-    }
+    @Transactional
+    public void deleteToken(String token) {
+        if (token == null || token.isBlank()) {
+            return;
+        }
 
-    String tokenHash = hashToken(token);
-    tokenRepository.deleteByTokenHash(tokenHash);
-}
+        String tokenHash = hashToken(token);
+        tokenRepository.deleteByTokenHash(tokenHash);
+    }
 		}
